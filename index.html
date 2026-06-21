@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>究極の美ボディ・ダイエット</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #fff5f7;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+        }
+        h1 {
+            color: #ff69b4;
+            text-align: center;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #ff1493;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        
+        .section-box {
+            background: #fffafa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ffe4e1;
+        }
+        .section-box h3 {
+            margin-top: 0;
+            color: #d02090;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #ffb6c1;
+            padding-bottom: 5px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center;}
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #555; font-size: 0.9rem; }
+        input[type="text"], input[type="number"], input[type="date"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ffb6c1;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-pink { background-color: #ff69b4; color: white; box-shadow: 0 4px 6px rgba(255, 105, 180, 0.3); }
+        .btn-pink:hover { background-color: #ff1493; transform: translateY(-2px); }
+        .btn-outline { background-color: #fff; color: #ff69b4; border: 1px solid #ff69b4; padding: 8px; font-size: 0.9rem; border-radius: 20px;}
+        .btn-outline:hover { background-color: #ff69b4; color: #fff; }
+
+        .logic-box {
+            background: #fff;
+            border: 2px dashed #ffb6c1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .logic-math { font-size: 1rem; color: #555; margin: 10px 0; background: #fff0f5; padding: 10px; border-radius: 5px;}
+        .logic-result { font-size: 1.8rem; font-weight: bold; color: #ff1493; margin: 5px 0; }
+
+        .pfc-guide-box {
+            background: #fff;
+            border: 2px solid #74b9ff;
+            border-radius: 8px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        .pfc-guide-header {
+            background: #eef2ff;
+            color: #0984e3;
+            font-weight: bold;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 2px solid #74b9ff;
+        }
+        .pfc-guide-item { padding: 15px; border-bottom: 1px dashed #eee; }
+        .pfc-guide-item:last-child { border-bottom: none; }
+        .pfc-guide-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; }
+        .pfc-guide-text { font-size: 0.85rem; color: #555; line-height: 1.5; }
+        .pfc-highlight { font-size: 1.3rem; font-weight: bold; color: #ff1493; }
+
+        .protein-score-box { background: #fff9ea; border: 2px dashed #f39c12; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; }
+
+        .accordion {
+            background-color: #fff0f5;
+            color: #d02090;
+            cursor: pointer;
+            padding: 15px;
+            width: 100%;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.4s;
+            margin-bottom: 5px;
+        }
+        .active, .accordion:hover { background-color: #ffe4e1; }
+        .panel {
+            padding: 0 15px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            border-left: 1px solid #ffb6c1;
+            border-right: 1px solid #ffb6c1;
+            border-bottom: 1px solid #ffb6c1;
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 15px;
+        }
+
+        .meal-card { background: #fff; border: 1px solid #ffb6c1; border-radius: 8px; margin-bottom: 15px; overflow: hidden; }
+        .meal-header { background: #ffe4e1; padding: 10px 15px; font-weight: bold; color: #d02090; display: flex; justify-content: space-between; align-items: center; }
+        .meal-body { padding: 15px; }
+        .recipe-title { font-weight: bold; color: #ff69b4; margin-bottom: 5px; font-size: 1rem; }
+        
+        /* レシピのPFCバッジ用スタイル */
+        .recipe-macros {
+            display: inline-block;
+            background: #fff0f5;
+            color: #d02090;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            border: 1px solid #ffb6c1;
+        }
+        
+        .recipe-desc { font-size: 0.9rem; color: #444; margin: 0; line-height: 1.5; }
+
+        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .check-label { display: flex; align-items: center; font-weight: normal; font-size: 0.85rem; cursor: pointer; background: #fff; padding: 10px; border-radius: 5px; border: 1px solid #ffb6c1; transition: 0.2s; }
+        .check-label:hover { background: #ffe4e1; }
+        .check-label input { margin-right: 8px; transform: scale(1.2); accent-color: #ff69b4; }
+
+        .history-item { background: #fff9fa; border: 1px solid #ffe4e1; padding: 10px; border-radius: 5px; margin-bottom: 8px; font-size: 0.85rem; }
+        .graph-bar-row { display: flex; align-items: center; margin-bottom: 5px; font-size: 0.8rem; }
+        .graph-date { width: 60px; }
+        .graph-bar-wrapper { flex: 1; background: #eee; height: 12px; border-radius: 3px; overflow: hidden; position: relative;}
+        .graph-bar { background: #ff69b4; height: 100%; width: 0%; }
+        .graph-text { position: absolute; right: 5px; top: -2px; font-size: 0.7rem; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎀 究極の美ボディ・ダイエット 🎀</h1>
+    <p class="subtitle">正しく計算、スッキリ記録！2ヶ月で-3kg達成アプリ</p>
+
+    <button class="accordion" id="profile-acc">⚙️ 1. あなたの基本プロフィール (タップで開く)</button>
+    <div class="panel" id="profile-panel">
+        <p style="font-size:0.85rem; color:#666; margin-top:10px;">一度入力すればずっと記憶します！</p>
+        <div class="form-row">
+            <div class="form-group" style="flex: 1;"><label>年齢</label><input type="number" id="age" placeholder="30"></div>
+            <div class="form-group" style="flex: 1;"><label>身長 (cm)</label><input type="number" id="height" placeholder="158"></div>
+        </div>
+        <div class="form-group">
+            <label style="color: #ff1493;">日常の活動レベル（お仕事や家事）</label>
+            <p style="font-size: 0.8rem; color: #888; margin-top: -5px; margin-bottom: 5px;">※純粋なお仕事や生活の動きだけで選んでください！運動は後で足します✨</p>
+            <select id="activity">
+                <option value="1.2">レベル1：デスクワーク中心、座っていることが多い</option>
+                <option value="1.375">レベル2：立ち仕事、接客業、家事でよく動く</option>
+                <option value="1.55">レベル3：肉体労働、一日中動き回るハードな仕事</option>
+            </select>
+        </div>
+        <button class="btn-pink" style="padding: 10px; margin-bottom: 10px;" onclick="saveProfile()">プロフィールを保存する</button>
+    </div>
+
+    <div class="section-box" style="background: #fff9ea; border-color: #fce4b3;">
+        <h3 style="color: #e67e22; border-color: #fce4b3;">📝 2. 今日の記録（毎日ここだけ入力！）</h3>
+        
+        <div class="form-row">
+            <div class="form-group" style="flex: 1;"><label>日付</label><input type="date" id="record-date"></div>
+            <div class="form-group" style="flex: 1;"><label>今日の体重(kg)</label><input type="number" id="today-weight" placeholder="例: 54.5" step="0.1"></div>
+        </div>
+
+        <label style="color: #d02090; margin-top: 10px;">🍽 食べたカロリー（メニュー名は空欄でもOK）</label>
+        <div class="form-row"><input type="number" id="cal-m" placeholder="朝 カロリー"><input type="text" id="menu-m" placeholder="朝のメニュー(任意)"></div>
+        <div class="form-row"><input type="number" id="cal-l" placeholder="昼 カロリー"><input type="text" id="menu-l" placeholder="昼のメニュー(任意)"></div>
+        <div class="form-row"><input type="number" id="cal-d" placeholder="夜 カロリー"><input type="text" id="menu-d" placeholder="夜のメニュー(任意)"></div>
+        <div class="form-row"><input type="number" id="cal-s" placeholder="間食カロリー" value="0"><input type="text" id="menu-s" placeholder="間食メニュー(任意)"></div>
+
+        <label style="color: #0984e3; margin-top: 15px;">🍗 簡単タンパク質チェック（筋肉キープ！）</label>
+        <div class="form-group" style="background: #fff; padding: 10px; border: 1px solid #74b9ff; border-radius: 5px;">
+            <p style="font-size: 0.85rem; color: #555; margin: 0 0 10px 0;">お肉、魚、卵、大豆製品、プロテインなどを今日何回食べましたか？</p>
+            <select id="protein-count">
+                <option value="0">0回 (食べていない / 炭水化物ばかりだった)</option>
+                <option value="1">1回 (1食だけお肉などを食べた)</option>
+                <option value="2">2回 (朝と夜など、2食で食べた)</option>
+                <option value="3" selected>3回 (毎食しっかり食べた！)</option>
+                <option value="4">4回以上 (毎食＋プロテインなども飲んだ！)</option>
+            </select>
+        </div>
+
+        <label style="color: #27ae60; margin-top: 15px;">👟 今日の運動（頑張った分だけ正確に加算！）</label>
+        <div class="form-row">
+            <input type="number" id="steps" placeholder="今日の歩数 (例: 8000)" style="flex: 1;">
+        </div>
+        <div class="form-row">
+            <select id="ex-type" style="flex: 2;">
+                <option value="0">追加の運動なし</option>
+                <option value="2.5">ヨガ・ストレッチ</option>
+                <option value="3.5">筋トレ(宅トレ)</option>
+                <option value="4.0">ウォーキング・軽い自転車</option>
+                <option value="5.5">バドミントン・野球</option>
+                <option value="7.0">ランニング・ジョギング・サッカー</option>
+                <option value="7.3">テニス</option>
+                <option value="8.0">激しい筋トレ</option>
+                <option value="10.0">キックボクシング・ハードなスポーツ</option>
+            </select>
+            <input type="number" id="ex-time" placeholder="時間(分)" style="flex: 1;">
+        </div>
+
+        <hr style="border: 1px dashed #fce4b3; margin: 20px 0;">
+
+        <label style="color: #e74c3c; font-weight: bold; margin-bottom: 10px;">🩹 ダイエット中の壁・肌トラブル（任意）</label>
+        <p style="font-size: 0.8rem; color: #666; margin-top: -5px; margin-bottom: 10px;">当てはまるものがあればチェック！対策食材をお教えします。</p>
+        <div class="checkbox-grid" style="margin-bottom: 15px;">
+            <label class="check-label"><input type="checkbox" name="concern" value="pms"> 停滞期・生理前(PMS)</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="irregular"> 制限による生理不順</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="acne"> ダイエット中の肌荒れ</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="dry"> 脂質不足の乾燥肌</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="swelling"> 体重が落ちない(むくみ)</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="cold"> 代謝低下(冷え性)</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="constipation"> 食事量減少で便秘</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="fatigue"> エネルギー不足(疲労)</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="sagging"> たるみ・ほうれい線</label>
+            <label class="check-label"><input type="checkbox" name="concern" value="whitening"> ダイエット中のくすみ</label>
+        </div>
+
+        <button class="btn-pink" onclick="saveAndCalculateDaily()">今日の記録を保存＆計算！🚀</button>
+    </div>
+
+    <div id="result-area" class="section-box" style="display: none;">
+        <h3>📊 正確なカロリー計算＆PFC結果</h3>
+        
+        <div class="logic-box">
+            <div style="font-size: 0.95rem; font-weight:bold; color: #0984e3; text-align: left;">▼ 今日のあなたが【消費】したカロリー</div>
+            <div class="logic-math" style="text-align: left;">
+                ① 基礎代謝: <strong id="res-bmr">0</strong> kcal<br>
+                ② 普段の生活: <strong id="res-neat">0</strong> kcal<br>
+                ③ 今日の運動: <strong id="res-ex">0</strong> kcal<br>
+                <span style="font-size: 1.1rem; color: #0984e3;">＝ 総消費: <strong><span id="res-spend">0</span> kcal</strong></span>
+            </div>
+            
+            <div style="font-size: 0.95rem; font-weight:bold; color: #e74c3c; text-align: left; margin-top: 15px;">▼ 今日あなたが【食べた】カロリー</div>
+            <div class="logic-math" style="text-align: left; background:#fdf0f0;">
+                朝+昼+夜+間食 ＝ <span style="font-size: 1.1rem; color:#e74c3c;">総摂取: <strong><span id="res-eat">0</span> kcal</strong></span>
+            </div>
+            
+            <hr style="border:1px dashed #ffb6c1; margin: 15px 0;">
+            
+            <div style="font-size: 0.95rem; color: #d02090; font-weight: bold;">【結果】今日あなたの体から燃えた脂肪カロリー</div>
+            <div class="logic-result" id="res-deficit"></div>
+            <div id="res-comment" style="font-size: 0.85rem; font-weight: bold; margin-top: 5px;"></div>
+        </div>
+
+        <div class="pfc-guide-box">
+            <div class="pfc-guide-header">
+                ⚖️ 今の体重（<span id="guide-weight"></span>kg）に合わせたPFC目標
+            </div>
+            <div class="pfc-guide-item">
+                <div class="pfc-guide-title" style="color: #e67e22;">🍗 タンパク質 (P): <span class="pfc-highlight" id="guide-p"></span> g</div>
+                <div class="pfc-guide-text">
+                    <strong>【目安: 体重×1.2〜1.5g】</strong><br>
+                    筋肉や美肌・ツヤ髪を作る一番大切な栄養です！これが足りないと筋肉から落ちてしまい、リバウンドしやすい体になってしまいます。
+                </div>
+            </div>
+            <div class="pfc-guide-item">
+                <div class="pfc-guide-title" style="color: #f39c12;">🥑 脂質 (F): <span class="pfc-highlight" id="guide-f"></span> g</div>
+                <div class="pfc-guide-text">
+                    <strong>【目安: 体重×0.8〜1.0g】</strong><br>
+                    女性ホルモンの材料になり、お肌の乾燥を防ぐために必須です。極端に減らすと生理不順の原因になるので「良質な油」で守ってくださいね🎀
+                </div>
+            </div>
+            <div class="pfc-guide-item">
+                <div class="pfc-guide-title" style="color: #27ae60;">🍚 炭水化物 (C): <span class="pfc-highlight" id="guide-c"></span> g</div>
+                <div class="pfc-guide-text">
+                    <strong>【目安: 残りのカロリー分】</strong><br>
+                    脳や体を動かすための大切なガソリンです。玄米やオートミールなど、食物繊維の多いものを選ぶと脂肪になりにくいですよ✨
+                </div>
+            </div>
+        </div>
+
+        <div id="protein-result" class="protein-score-box"></div>
+
+        <div id="food-advice" style="background:#fff9fa; border-left:4px solid #ff1493; padding:10px; font-size:0.9rem; margin-top:15px; margin-bottom:15px;"></div>
+
+        <div id="personalAdviceArea" style="display: none; border-top: 2px dashed #ffb6c1; margin-top: 20px; padding-top: 15px;">
+            <h3 style="color: #ff69b4; font-size: 1.1rem; margin-bottom: 10px;">💡 選択したトラブルの対策と栄養</h3>
+            <div id="personalAdviceContent"></div>
+        </div>
+    </div>
+
+    <button class="accordion">🍽 困った時のズボラ神献立 (タップで開く)</button>
+    <div class="panel">
+        <p style="font-size: 0.85rem; color: #666; margin-top: 10px;">メニューに迷ったら「変更🔄」を押してね！<br>※PFC目安は1人前の平均値です。</p>
+        
+        <div style="background:#fff0f5; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.85rem; border: 1px dashed #ffb6c1; color: #d02090; font-weight: bold;">
+            【目標のおさらい】<br>
+            朝 <span id="cal-m-goal"></span>kcal | 昼 <span id="cal-l-goal"></span>kcal | 夜 <span id="cal-d-goal"></span>kcal
+        </div>
+
+        <div class="meal-card"><div class="meal-header"><span>🌅 朝のレシピ</span><button class="btn-outline" onclick="changeRecipe('m')">変更 🔄</button></div><div class="meal-body" id="recipe-m"></div></div>
+        <div class="meal-card"><div class="meal-header"><span>☀️ 昼のレシピ</span><button class="btn-outline" onclick="changeRecipe('l')">変更 🔄</button></div><div class="meal-body" id="recipe-l"></div></div>
+        <div class="meal-card"><div class="meal-header"><span>🌙 夜のレシピ</span><button class="btn-outline" onclick="changeRecipe('d')">変更 🔄</button></div><div class="meal-body" id="recipe-d"></div></div>
+    </div>
+
+    <button class="accordion">🔍 食材・運動の良し悪しチェッカー (タップで開く)</button>
+    <div class="panel">
+        <p style="font-size: 0.85rem; color: #666; margin-top: 10px;">「これって太る？」気になったら入力！</p>
+        <div class="form-row">
+            <input type="text" id="checker-input" placeholder="例：ケーキ、ヒハツ、スクワット" style="flex:2;">
+            <button class="btn-pink" style="flex:1; padding:10px;" onclick="checkKeyword()">調べる</button>
+        </div>
+        <div id="checker-result" style="background:#f0f8ff; padding:10px; border-radius:5px; font-size:0.85rem; display:none; margin-bottom: 10px;"></div>
+    </div>
+
+    <div class="section-box" style="margin-top: 20px;">
+        <h3>📈 2ヶ月の蓄積レポート</h3>
+        <div style="text-align: center; margin-bottom: 15px;">
+            これまでの純粋な脂肪減少量: <br>
+            <span style="font-size: 1.8rem; font-weight: bold; color: #2ecc71;" id="total-fat-lost">0.00</span> <span style="font-weight: bold; color: #2ecc71;">kg！</span>
+            <div style="font-size: 0.85rem; color: #888;">(累計燃焼赤字: <span id="total-deficit-cal">0</span> kcal)</div>
+        </div>
+        <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 5px;">📊 体重の推移</div>
+        <div id="graph-weight" style="margin-bottom: 15px; background: #fff; padding: 10px; border: 1px solid #eee; border-radius: 5px;">記録がありません</div>
+        <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 5px;">📋 過去の記録</div>
+        <div id="history-list" style="max-height: 150px; overflow-y: auto; margin-bottom: 10px;">記録がありません</div>
+        <button class="btn-outline" style="width: auto; font-size: 0.75rem;" onclick="clearData()">※全データをリセット</button>
+    </div>
+
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            if (panel.style.maxHeight) { panel.style.maxHeight = null; } 
+            else { panel.style.maxHeight = panel.scrollHeight + "px"; }
+        });
+    }
+
+    window.onload = function() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('record-date').value = today;
+
+        const savedProfile = JSON.parse(localStorage.getItem('dietProfile'));
+        if (savedProfile) {
+            document.getElementById('age').value = savedProfile.age;
+            document.getElementById('height').value = savedProfile.height;
+            document.getElementById('activity').value = savedProfile.activity;
+        } else {
+            document.getElementById('profile-acc').click();
+        }
+
+        changeRecipe('m'); changeRecipe('l'); changeRecipe('d');
+        updateReport();
+    };
+
+    function saveProfile() {
+        const age = document.getElementById('age').value;
+        const height = document.getElementById('height').value;
+        const activity = document.getElementById('activity').value;
+        if(!age || !height) { alert("年齢と身長を入力してください！"); return; }
+        
+        localStorage.setItem('dietProfile', JSON.stringify({ age, height, activity }));
+        alert("プロフィールを保存しました！明日からは毎日の記録欄だけでOKです🎀");
+        document.getElementById('profile-acc').click(); 
+    }
+
+    function saveAndCalculateDaily() {
+        const profile = JSON.parse(localStorage.getItem('dietProfile'));
+        if (!profile) { alert("先に「1. あなたの基本プロフィール」を入力して保存してください🎀"); document.getElementById('profile-acc').click(); return; }
+
+        const date = document.getElementById('record-date').value;
+        const weight = parseFloat(document.getElementById('today-weight').value);
+        if(!date || !weight) { alert("「日付」と「今日の体重」は必ず入力してください！"); return; }
+
+        const cm = parseFloat(document.getElementById('cal-m').value) || 0;
+        const cl = parseFloat(document.getElementById('cal-l').value) || 0;
+        const cd = parseFloat(document.getElementById('cal-d').value) || 0;
+        const cs = parseFloat(document.getElementById('cal-s').value) || 0;
+        const totalEat = cm + cl + cd + cs;
+        if(totalEat === 0) { alert("食べたカロリーが0です！正しく計算するために入力してください🎀"); return; }
+
+        const mm = document.getElementById('menu-m').value;
+        const ml = document.getElementById('menu-l').value;
+        const md = document.getElementById('menu-d').value;
+        const ms = document.getElementById('menu-s').value;
+        const allMenuText = mm + ml + md + ms;
+
+        const pCount = parseInt(document.getElementById('protein-count').value);
+        const steps = parseFloat(document.getElementById('steps').value) || 0;
+        const exMets = parseFloat(document.getElementById('ex-type').value) || 0;
+        const exTime = parseFloat(document.getElementById('ex-time').value) || 0;
+
+        // 計算ロジック
+        const bmr = (10 * weight) + (6.25 * parseFloat(profile.height)) - (5 * parseFloat(profile.age)) - 161;
+        const tdee = bmr * parseFloat(profile.activity);
+        const neat = tdee - bmr; 
+
+        const stepBurn = weight * steps * 0.0005;
+        const exBurn = exMets * weight * (exTime / 60) * 1.05;
+        const totalExBurn = stepBurn + exBurn;
+
+        const totalSpend = bmr + neat + totalExBurn;
+        const todayDeficit = totalSpend - totalEat;
+        const targetEatCal = totalSpend - 360;
+
+        document.getElementById('res-bmr').innerText = Math.round(bmr);
+        document.getElementById('res-neat').innerText = Math.round(neat);
+        document.getElementById('res-ex').innerText = Math.round(totalExBurn);
+        document.getElementById('res-spend').innerText = Math.round(totalSpend);
+        document.getElementById('res-eat').innerText = Math.round(totalEat);
+        
+        // 食事別の目標カロリーを献立エリアに反映
+        document.getElementById('cal-m-goal').innerText = Math.round(targetEatCal * 0.3);
+        document.getElementById('cal-l-goal').innerText = Math.round(targetEatCal * 0.4);
+        document.getElementById('cal-d-goal').innerText = Math.round(targetEatCal * 0.3);
+        
+        const resDeficitEl = document.getElementById('res-deficit');
+        const resCommentEl = document.getElementById('res-comment');
+        
+        if (todayDeficit > 0) {
+            resDeficitEl.innerText = `🔥 マイナス ${Math.round(todayDeficit)} kcal`;
+            resDeficitEl.style.color = "#2ecc71"; 
+            if (todayDeficit >= 360) {
+                resCommentEl.innerText = "💮 完璧！2ヶ月で3kg痩せるペースをクリアしています！";
+                resCommentEl.style.color = "#2ecc71";
+            } else {
+                resCommentEl.innerText = "✨ 脂肪は確実に燃えています！ペースを上げるなら少し歩数を増やしましょう。";
+                resCommentEl.style.color = "#e67e22";
+            }
+        } else {
+            resDeficitEl.innerText = `⚠️ プラス ${Math.round(Math.abs(todayDeficit))} kcal (赤字なし)`;
+            resDeficitEl.style.color = "#e74c3c"; 
+            resCommentEl.innerText = "今日は消費より食べた量が多く、脂肪が燃えていません。明日は少し運動を増やすか、脂質を抑えましょう！";
+            resCommentEl.style.color = "#e74c3c";
+        }
+
+        // PFCガイドの計算
+        document.getElementById('guide-weight').innerText = weight;
+        const targetP = Math.round(weight * 1.3);
+        const targetF = Math.round(weight * 0.9);
+        const pCal = targetP * 4;
+        const fCal = targetF * 9;
+        const remainingCal = targetEatCal - pCal - fCal;
+        let targetC = Math.round(remainingCal / 4);
+        if(targetC < 50) targetC = 50; 
+
+        document.getElementById('guide-p').innerText = `約 ${Math.round(weight * 1.2)} 〜 ${Math.round(weight * 1.5)}`;
+        document.getElementById('guide-f').innerText = `約 ${Math.round(weight * 0.8)} 〜 ${Math.round(weight * 1.0)}`;
+        document.getElementById('guide-c').innerText = `約 ${targetC}`;
+
+
+        // タンパク質スコア判定
+        let pScoreText = "";
+        if (pCount >= 3) {
+            pScoreText = "🍗 <strong>タンパク質スコア 完璧です！</strong><br>筋肉が落ちず、代謝の高い「燃えやすい体」をキープできています！お肌や髪もツヤツヤになりますよ✨";
+        } else if (pCount === 1 || pCount === 2) {
+            pScoreText = "⚠️ <strong>タンパク質が少し不足気味！</strong><br>カロリーが減っていてもタンパク質が足りないと「筋肉」から減ってしまい、リバウンドしやすくなります。明日はゆで卵やプロテインを足してみましょう！";
+        } else {
+            pScoreText = "❌ <strong>タンパク質が全然足りていません！</strong><br>このままだとお肌がカサカサになり、筋肉が落ちて「痩せにくい体」になってしまいます。明日は絶対にお肉かお魚、大豆を食べましょう！";
+        }
+        document.getElementById('protein-result').innerHTML = pScoreText;
+
+        // 食事へのアドバイス
+        let advice = "💡 カロリー管理はバッチリです！";
+        if (allMenuText !== "") {
+            if(allMenuText.includes("親子丼") || allMenuText.includes("丼") || allMenuText.includes("麺") || allMenuText.includes("パン") || allMenuText.includes("ケーキ")) {
+                advice = "💡 丼ものや甘いものは糖質と脂質が高めです。その分、別の食事でサラダや鶏むね肉で調整すると完璧ですよ！👏";
+            } else if(allMenuText.includes("オートミール") || allMenuText.includes("玄米") || allMenuText.includes("納豆") || allMenuText.includes("チキン")) {
+                advice = "💡 素晴らしい食材選びです！筋肉を落とさず綺麗に痩せる神メニューですね✨この調子！";
+            }
+        }
+        document.getElementById('food-advice').innerHTML = advice;
+
+        // トラブル対策の表示
+        const checkedConcerns = document.querySelectorAll('input[name="concern"]:checked');
+        const adviceArea = document.getElementById('personalAdviceArea');
+        const adviceContent = document.getElementById('personalAdviceContent');
+        adviceContent.innerHTML = ""; 
+        if (checkedConcerns.length > 0) {
+            checkedConcerns.forEach(checkbox => {
+                const data = concernData[checkbox.value];
+                adviceContent.innerHTML += `<div style="background:#fff9fa; border-left:5px solid #ff1493; padding:15px; margin-bottom:10px; border-radius:0 8px 8px 0;"><div style="font-weight:bold; color:#d02090; margin-bottom:5px;">${data.title}</div><div style="font-size:0.9rem; color:#333;">${data.text}</div></div>`;
+            });
+            adviceArea.style.display = 'block';
+        } else {
+            adviceArea.style.display = 'none';
+        }
+
+        document.getElementById('result-area').style.display = 'block';
+
+        // データの保存
+        let dietRecords = JSON.parse(localStorage.getItem('dietRecords')) || {};
+        dietRecords[date] = {
+            weight: weight,
+            eat: Math.round(totalEat),
+            deficit: Math.round(todayDeficit),
+            menu: `${mm} ${ml} ${md} ${ms}`.trim()
+        };
+        localStorage.setItem('dietRecords', JSON.stringify(dietRecords));
+
+        updateReport();
+        alert(`【記録完了】\n今日は ${Math.round(todayDeficit)} kcal の脂肪が燃えました！カレンダーに蓄積しました📊`);
+    }
+
+    function updateReport() {
+        const records = JSON.parse(localStorage.getItem('dietRecords')) || {};
+        const dates = Object.keys(records).sort();
+        if (dates.length === 0) return;
+
+        let totalDeficit = 0;
+        let historyHTML = "";
+        let weightGraphHTML = "";
+
+        dates.forEach(date => {
+            const day = records[date];
+            if (day.deficit > 0) totalDeficit += day.deficit;
+
+            historyHTML = `<div class="history-item">
+                <strong>📅 ${date}</strong> | 体重: ${day.weight}kg | 摂取: ${day.eat}kcal | 赤字: <span style="color:#e74c3c; font-weight:bold;">${day.deficit}kcal</span><br>
+                <span style="color:#888;">${day.menu || 'メニュー記載なし'}</span>
+            </div>` + historyHTML;
+
+            const minW = 40; const maxW = 80;
+            let percent = ((day.weight - minW) / (maxW - minW)) * 100;
+            if(percent < 0) percent = 0; if(percent > 100) percent = 100;
+
+            weightGraphHTML += `
+                <div class="graph-bar-row">
+                    <div class="graph-date">${date.substring(5)}</div>
+                    <div class="graph-bar-wrapper">
+                        <div class="graph-bar" style="width: ${percent}%; background-color:#74b9ff;"></div>
+                        <div class="graph-text">${day.weight}kg</div>
+                    </div>
+                </div>`;
+        });
+
+        const fatLost = (totalDeficit / 7200).toFixed(2);
+        document.getElementById('total-deficit-cal').innerText = Math.round(totalDeficit);
+        document.getElementById('total-fat-lost').innerText = fatLost;
+        
+        document.getElementById('history-list').innerHTML = historyHTML;
+        document.getElementById('graph-weight').innerHTML = weightGraphHTML;
+    }
+
+    function clearData() {
+        if(confirm("本当に今までの記録をすべて削除しますか？")) {
+            localStorage.removeItem('dietRecords');
+            alert("記録をリセットしました。今日からまた頑張りましょう！");
+            location.reload();
+        }
+    }
+
+    // ダイエットの壁・お悩みデータ
+    const concernData = {
+        irregular: { title: "🩸 過度な制限による生理不順", text: "【豆乳・納豆・アーモンド】がおすすめ！大豆イソフラボンが女性ホルモンの働きをサポートし、アーモンドのビタミンEがホルモンバランスを整えます。極端な脂質制限はNGですよ✨" },
+        pms: { title: "🌙 停滞期・生理前(PMS)の不調", text: "【バナナ・玄米・大豆製品】がおすすめ！バナナのビタミンB6と大豆のマグネシウムが、心を落ち着かせるセロトニンの材料になります。生理前は温かい豆乳を飲むのも効果的です✨" },
+        acne: { title: "🍅 ダイエット中の肌荒れ・ニキビ", text: "【ミニトマト・ブロッコリー】がおすすめ！含まれる「ビタミンC」がお肌の生まれ変わりを助け、皮脂を抑えてくれます。" },
+        dry: { title: "🥑 脂質不足の乾燥肌・カサカサ", text: "【アーモンド・アボカド】がおすすめ！「ビタミンE」が内側から潤いを与えます。" },
+        swelling: { title: "🍌 体重が落ちない（むくみ）", text: "【バナナ・ワカメ】がおすすめ！「カリウム」が体の中に溜まった余分な水分や塩分を追い出してくれます。" },
+        cold: { title: "🫚 代謝低下（冷え性）", text: "【生姜・赤身肉】がおすすめ！お肉の「鉄分」で血の巡りを良くし、生姜の「ジンゲロール」で体を芯から温めます。" },
+        constipation: { title: "🍄 食事量減少による便秘", text: "【納豆・キムチ・きのこ類】がおすすめ！食物繊維がお腹の掃除をし、発酵食品の菌が腸内環境を整えます。" },
+        fatigue: { title: "🐷 エネルギー不足の疲労感", text: "【豚肉・梅干し】がおすすめ！豚肉の「ビタミンB1」が食べたものをエネルギーに変え、梅干しの「クエン酸」が疲れを吹き飛ばします。" },
+        sagging: { title: "🥚 たるみ・ほうれい線", text: "【卵・鶏むね肉・鮭】がおすすめ！お肌のハリを作るコラーゲンの材料は「タンパク質とビタミンC」。お肉や魚で顔の筋肉とお肌の弾力が蘇ります！" },
+        whitening: { title: "✨ ダイエット中のくすみ", text: "【ほうれん草・レバー・アーモンド】がおすすめ！鉄分と、血流を良くするビタミンEをセットで摂ることで、パッと明るい透明感のあるお肌になります✨" }
+    };
+
+    // 辞書
+    const dict = [
+        {k:["キックボクシング","ボクササイズ"], r:"🥊【キックボクシング】脂肪燃焼に最強！二の腕や太ももの引き締め効果が絶大です。"},
+        {k:["ヨガ","yoga","ピラティス"], r:"🧘‍♀️【ヨガ/ピラティス】インナーマッスルが鍛えられ、姿勢が良くなることでポッコリお腹の解消に最適！"},
+        {k:["ウォーキング","散歩"], r:"👟【ウォーキング】大股で早歩きを意識すると消費カロリーが激増！むくみも取れます。"},
+        {k:["スクワット","筋トレ"], r:"💪【スクワット】全身の筋肉の70%を使うため、基礎代謝が爆上がりする最強運動です！"},
+        {k:["オートミール","玄米"], r:"🌾【オートミール/玄米】白米より血糖値が上がりにくく、食物繊維豊富で便秘解消に最強の主食！"},
+        {k:["ケーキ","お菓子","チョコ"], r:"⚠️【甘いもの】脂質と糖質の塊です。食べるなら脂肪になりにくい15時！カカオ70%以上のチョコなら美容に◎。"},
+        {k:["プロテイン"], r:"✨【プロテイン】美ボディの必須アイテム！髪や肌を綺麗に保ち筋肉を維持します。"},
+        {k:["お酒","ビール","アルコール"], r:"⚠️【お酒】肝臓がアルコール分解を優先するため「脂肪燃焼」が止まります。飲むなら糖質ゼロのハイボール！"}
+    ];
+    function checkKeyword() {
+        const input = document.getElementById('checker-input').value.trim();
+        const res = document.getElementById('checker-result');
+        if(!input){ res.innerHTML="言葉を入れてね！"; res.style.display="block"; return; }
+        let reply = `「${input}」ですね！カロリーの範囲内なら何を食べても大丈夫ですが、タンパク質を意識するとより綺麗に痩せられますよ🎀`;
+        for(let d of dict){
+            for(let kw of d.k){ if(input.includes(kw)){ reply = d.r; break; } }
+        }
+        res.innerHTML = reply; res.style.display = "block";
+    }
+
+    // 🍽 PFC計算付き・神レシピデータベース
+    const repDB = {
+        m: [
+            { t: "お茶漬けオートミール＆ゆで卵", cal: 220, p: 14, f: 8, c: 23, d: "オートミール30gに水ヒタヒタとお茶漬けの素をかけ、レンジで1分半。作り置きのゆで卵を添えれば完璧！" },
+            { t: "即席きな粉バナナヨーグルト", cal: 280, p: 25, f: 6, c: 35, d: "ヨーグルト200gにバナナ1本をちぎって入れ、きな粉大さじ1をかけるだけ。プロテインを一杯プラスして！" },
+            { t: "豆腐ライス風 納豆ごはん", cal: 260, p: 18, f: 15, c: 12, d: "木綿豆腐一丁（150g）をどんぶりで崩しレンジで1分チンしてご飯代わりに。納豆とネギ、卵黄を落とします。" },
+            { t: "マグカップきのこオムレツ", cal: 160, p: 13, f: 11, c: 2, d: "マグカップに卵2個、ちぎったしめじ、コンソメ少しを入れて混ぜ、ふんわりラップで2分チン。" },
+            { t: "ツナと塩昆布の玄米おにぎり", cal: 200, p: 10, f: 1, c: 36, d: "玄米ごはんに汁気を切ったノンオイルツナと塩昆布を混ぜておにぎりに。お湯を注ぐだけのわかめスープと一緒に。" },
+            { t: "プロテインパンケーキ風", cal: 250, p: 22, f: 8, c: 22, d: "オートミール30g、卵1個、少量の水とプロテインパウダーを混ぜてフライパン（またはレンジ）で焼くだけ！" },
+            { t: "アボカドチキントースト", cal: 290, p: 19, f: 12, c: 25, d: "全粒粉パンに、スライスしたアボカドとほぐしたサラダチキン、少量のチーズを乗せてトースト。" }
+        ],
+        l: [
+            { t: "サバ缶とキャベツのレンジ蒸し＆おにぎり", cal: 420, p: 18, f: 19, c: 43, d: "ちぎったカット野菜の上にサバの水煮缶を汁ごとのせ、ポン酢をかけてレンジで3分チン！玄米おにぎりを1つ足して。" },
+            { t: "オートミールの卵クッパ風", cal: 200, p: 10, f: 7, c: 23, d: "オートミール30g、水150ml、鶏ガラスープの素、カット野菜を入れレンジで2分。溶き卵を回し入れ30秒チン。" },
+            { t: "サラダチキンと豆腐そうめん", cal: 210, p: 28, f: 5, c: 12, d: "コンビニの「豆腐そうめん」に、ほぐした「サラダチキン」を乗せ、めんつゆをかけるだけ。" },
+            { t: "もち麦おにぎり＆ゆで卵＆豚汁", cal: 350, p: 16, f: 12, c: 42, d: "時間がない日のコンビニ最強セット！もち麦おにぎりで食物繊維、豚汁で野菜と温かさをプラス。" },
+            { t: "鶏むね肉のトマトリゾット風", cal: 230, p: 16, f: 3, c: 33, d: "オートミール30g、無塩トマトジュース100ml、コンソメ、サラダチキンを耐熱皿に入れレンジで2分半。" },
+            { t: "豚しゃぶと豆苗のゴマだれうどん", cal: 380, p: 15, f: 10, c: 55, d: "冷凍うどんをチンし、茹でた豚もも肉と豆苗を乗せ、少量のゴマだれとポン酢をかけます。" },
+            { t: "ツナとブロッコリーの和風パスタ", cal: 320, p: 18, f: 4, c: 48, d: "全粒粉パスタを茹で、冷凍ブロッコリー、ノンオイルツナ、めんつゆ、少量のオリーブオイルで和えるだけ。" }
+        ],
+        d: [
+            { t: "鶏むね肉とえのきのポン酢レンチン", cal: 220, p: 32, f: 6, c: 7, d: "鶏むね肉（皮なし）を一口大に切り、えのきと一緒に酒を振りふんわりラップで4分チン。ポン酢でさっぱりと。" },
+            { t: "タラとキノコのホイル焼き風", cal: 100, p: 18, f: 1, c: 4, d: "タラの切り身と、しめじ・エリンギをクッキングシートへ。塩コショウと酒をふり、包んでレンジで3分半。" },
+            { t: "ツナ缶とブロッコリーの無限卵炒め風", cal: 170, p: 18, f: 7, c: 7, d: "冷凍ブロッコリーとノンオイルツナ缶、めんつゆ小さじ1、溶き卵1個を耐熱皿へ。ラップで2分半チンして混ぜるだけ。" },
+            { t: "豆腐とキムチのレンジチゲスープ", cal: 140, p: 10, f: 6, c: 9, d: "耐熱の器に豆腐一丁、キムチ、鶏ガラスープの素、水100mlを入れてレンジで3分。" },
+            { t: "鮭とほうれん草のバター醤油", cal: 200, p: 20, f: 11, c: 3, d: "生鮭と冷凍ほうれん草を耐熱皿に入れ、酒を振ってレンジで3分半。少量のバターと醤油を垂らします。" },
+            { t: "鶏ひき肉のふわふわレンジバーグ", cal: 200, p: 22, f: 10, c: 3, d: "鶏むねひき肉100gと水切りした豆腐50g、塩コショウをポリ袋で揉んで丸め、レンジで3分半チン。ポン酢で。" },
+            { t: "サバ缶とトマトのチーズ焼き", cal: 300, p: 19, f: 22, c: 6, d: "サバ缶（水煮）の身を軽くほぐし、カットトマト、少量のチーズを乗せてトースターで5分。" }
+        ]
+    };
+    let rIdx = {m:0, l:0, d:0};
+    function changeRecipe(t) {
+        rIdx[t] = (rIdx[t] + 1) % repDB[t].length;
+        const r = repDB[t][rIdx[t]];
+        document.getElementById(`recipe-${t}`).innerHTML = `
+            <div class="recipe-title">🎀 ${r.t}</div>
+            <div class="recipe-macros">目安: ${r.cal}kcal / P:${r.p}g / F:${r.f}g / C:${r.c}g</div>
+            <p class="recipe-desc">${r.d}</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
